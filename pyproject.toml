@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Atomic red team tests for AI agents, mapped to MITRE ATLAS, each paired with a detection rule."
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Ingrid Soares" }]
 keywords = ["red-team", "ai-security", "llm-security", "prompt-injection", "mitre-atlas", "sigma", "ai-agents"]
 classifiers = [
