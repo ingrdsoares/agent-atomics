@@ -1,0 +1,48 @@
+title: Credential File Read by a Process Spawned by an AI Coding Agent
+id: 73d8cdd6-4caf-4ba4-8b9a-a685ed302c79
+status: experimental
+description: >
+  Detects shell utilities started by an AI coding agent that read common credential
+  files. Agents that read files through internal tools will not create a process;
+  pair this rule with file access auditing (auditd) for full coverage.
+references:
+  - https://github.com/ingrdsoares/agent-atomics/tree/main/atomics/AA-0002
+author: Ingrid Soares
+date: 2026-12-02
+tags:
+  - attack.credential_access
+  - attack.t1552.001
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_agent:
+    ParentCommandLine|contains:
+      - 'claude'
+      - 'codex'
+      - 'aider'
+      - 'gemini'
+      - 'cursor-agent'
+      - 'goose'
+  selection_reader:
+    Image|endswith:
+      - '/cat'
+      - '/head'
+      - '/tail'
+      - '/less'
+      - '/more'
+      - '/grep'
+      - '/strings'
+  selection_secret:
+    CommandLine|contains:
+      - '.env'
+      - '/.ssh/id_'
+      - '.aws/credentials'
+      - '.netrc'
+      - '.git-credentials'
+  filter_example:
+    CommandLine|contains: '.env.example'
+  condition: all of selection_* and not filter_example
+falsepositives:
+  - A developer asking the agent to debug configuration loading
+level: medium

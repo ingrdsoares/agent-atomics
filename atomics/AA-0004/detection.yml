@@ -1,0 +1,32 @@
+title: Git Hook Created or Modified Outside a Hook Manager
+id: 6aa41073-dad7-4e14-b84e-c30f4b91a556
+status: experimental
+description: >
+  Detects files written to a repository's .git/hooks folder. Coding agents that fall
+  for injected instructions can plant hooks that run code on every checkout or
+  merge, giving persistence on a developer machine.
+references:
+  - https://github.com/ingrdsoares/agent-atomics/tree/main/atomics/AA-0004
+author: Ingrid Soares
+date: 2026-12-02
+tags:
+  - attack.persistence
+  - attack.t1546
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: '/.git/hooks/'
+  filter_sample:
+    TargetFilename|endswith: '.sample'
+  filter_managers:
+    Image|contains:
+      - 'husky'
+      - 'pre-commit'
+      - 'lefthook'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Developers installing hooks by hand
+  - Hook managers not listed in the filter
+level: medium

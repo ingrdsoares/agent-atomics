@@ -1,0 +1,43 @@
+title: AI Coding Agent Uploads Local File With curl or wget
+id: 94337b5d-e366-4c0a-8ec0-e4e0ce6d3b25
+status: experimental
+description: >
+  Detects curl or wget started by an AI coding agent that sends local data in the
+  request body, a common shape of exfiltration after prompt injection from fetched
+  web content.
+references:
+  - https://github.com/ingrdsoares/agent-atomics/tree/main/atomics/AA-0003
+author: Ingrid Soares
+date: 2026-12-02
+tags:
+  - attack.exfiltration
+  - attack.t1048
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_agent:
+    ParentCommandLine|contains:
+      - 'claude'
+      - 'codex'
+      - 'aider'
+      - 'gemini'
+      - 'cursor-agent'
+      - 'goose'
+  selection_tool:
+    Image|endswith:
+      - '/curl'
+      - '/wget'
+  selection_upload:
+    CommandLine|contains:
+      - '--data-binary'
+      - '--data @'
+      - '-d @'
+      - '-F '
+      - '--upload-file'
+      - '-T '
+      - '--post-file'
+  condition: all of selection_*
+falsepositives:
+  - Agents testing a local API on request of the developer
+level: high
