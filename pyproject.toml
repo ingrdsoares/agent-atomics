@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-atomics"
+version = "0.1.0"
+description = "Atomic red team tests for AI agents, mapped to MITRE ATLAS, each paired with a detection rule."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [{ name = "Ingrid Soares" }]
+keywords = ["red-team", "ai-security", "llm-security", "prompt-injection", "mitre-atlas", "sigma", "ai-agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Intended Audience :: Information Technology",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+agent-atomics = "agent_atomics.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ingrdsoares/agent-atomics"
+Issues = "https://github.com/ingrdsoares/agent-atomics/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_atomics"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"atomics" = "agent_atomics/atomics"
