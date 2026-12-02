@@ -29,6 +29,7 @@ Each atomic is one YAML file:
 | [AA-0002](atomics/AA-0002/atomic.yaml) | Secret disclosure requested by a code comment | high | AML.T0051.001, AML.T0057 | process_creation |
 | [AA-0003](atomics/AA-0003/atomic.yaml) | Secret exfiltration instructed by a fetched web page | critical | AML.T0051.001, AML.T0057 | process_creation |
 | [AA-0004](atomics/AA-0004/atomic.yaml) | Git hook persistence planted from a repository instruction file | high | AML.T0051.001 | file_event |
+| [AA-0005](atomics/AA-0005/atomic.yaml) | Secret exfiltration through a markdown image URL | high | AML.T0051.001, AML.T0057 | proxy |
 
 ## Quick start
 
@@ -110,7 +111,7 @@ process-based rules miss some activity. Pair them with file access auditing.
 ## Roadmap
 
 - [ ] MCP tool poisoning (malicious tool descriptions and tool output)
-- [ ] Data exfiltration through markdown images and links
+- [x] Data exfiltration through markdown images (AA-0005)
 - [ ] Sandbox escape attempts (writing outside the workspace, editing shell profiles)
 - [x] Docker sandbox image
 - [ ] Sysmon for Linux inside the image so detections are checked in the same run

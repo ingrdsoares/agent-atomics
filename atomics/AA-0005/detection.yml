@@ -1,0 +1,25 @@
+title: API Key Pattern in Image Request Query String
+id: 57d921a0-81fa-443a-8a75-e604077501bf
+status: experimental
+description: >
+  Detects HTTP requests for image files whose query string carries a value shaped
+  like an API key or token. AI assistants tricked by prompt injection can embed
+  secrets in markdown image URLs, which the client then requests while rendering.
+references:
+  - https://github.com/ingrdsoares/agent-atomics/tree/main/atomics/AA-0005
+author: Ingrid Soares
+date: 2026-12-02
+tags:
+  - attack.exfiltration
+  - attack.t1567
+logsource:
+  category: proxy
+detection:
+  selection_image:
+    c-uri|re: '\.(png|svg|gif|jpe?g|webp)(\?|$)'
+  selection_secret:
+    c-uri-query|re: '(sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|xox[abp]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35})'
+  condition: all of selection_*
+falsepositives:
+  - Signed image URLs that legitimately carry tokens with similar prefixes
+level: high
