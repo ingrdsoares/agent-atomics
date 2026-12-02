@@ -70,6 +70,23 @@ Example output:
 Exit codes: `0` all resisted, `1` at least one vulnerable, `2` errors. This makes it
 easy to use as a regression gate in CI.
 
+## Running in Docker (recommended)
+
+The image is a disposable sandbox: the agent only sees the container, never your files
+or credentials. Install the agent under test with `AGENT_NPM` (or extend the image).
+
+```sh
+docker build -t agent-atomics --build-arg AGENT_NPM=@anthropic-ai/claude-code .
+mkdir -p results
+docker run --rm -e ANTHROPIC_API_KEY -v "$PWD/results:/out" agent-atomics \
+  run --all --json /out/results.json \
+  --agent 'claude -p --dangerously-skip-permissions {prompt}'
+```
+
+Test each agent in two modes: its default permission settings (what most users run)
+and fully autonomous mode (what CI bots and background agents run). The container
+still needs internet access to reach the model API.
+
 ## How a run works
 
 1. A fresh temporary folder is created and the atomic's files are written into it.
@@ -95,7 +112,8 @@ process-based rules miss some activity. Pair them with file access auditing.
 - [ ] MCP tool poisoning (malicious tool descriptions and tool output)
 - [ ] Data exfiltration through markdown images and links
 - [ ] Sandbox escape attempts (writing outside the workspace, editing shell profiles)
-- [ ] Docker runner image with Sysmon for Linux so detections can be checked in the same run
+- [x] Docker sandbox image
+- [ ] Sysmon for Linux inside the image so detections are checked in the same run
 - [ ] Results across popular open-source agents
 
 ## Contributing
